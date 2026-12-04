@@ -15,13 +15,13 @@ main>section{padding:clamp(2rem,5vw,4.5rem) 0;border-bottom:1px solid var(--line
 figure{margin:0;background:white;border:1px solid var(--line);border-radius:1rem;overflow:hidden}img{width:100%;height:auto;display:block}figcaption{font-size:.9rem;color:var(--muted);padding:.65rem .9rem}
 ol,ul{padding-left:1.35rem}li+li{margin-top:.55rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.85rem;background:#fff}table{border-collapse:collapse;width:100%;min-width:570px}th,td{padding:.75rem 1rem;text-align:left;vertical-align:top}thead{background:#16384b;color:#fff}tbody tr:nth-child(odd){background:#eaf4f0}tbody th{width:22%}
 .example{background:#dff2eb;border-left:5px solid var(--green);padding:1.25rem 1.5rem;border-radius:.6rem}.example p{margin:0;max-width:80ch}footer{padding:1.2rem 0;color:var(--muted);font-size:.9rem}
-@media(max-width:720px){.grid{grid-template-columns:1fr}nav a:first-child{margin-right:0}.hero p{font-size:1rem}html{scroll-padding-top:8rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}nav a:first-child{margin-right:0}.hero p{font-size:1rem}html{scroll-padding-top:9rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="accueil">
 <header><nav class="wrap" aria-label="Menu principal">
 <a href="#accueil"><span aria-hidden="true">⌂</span> Accueil</a>
-<a href="#supervise">Apprentissage supervisé</a><a href="#langage">Modèles de langage</a><a href="#comparaison">Comparaison</a><a href="#exemple">Exemple</a>
+<a href="#machine-learning">Principes de base</a><a href="#supervise">Apprentissage supervisé</a><a href="#langage">Modèles de langage</a><a href="#comparaison">Comparaison</a><a href="#exemple">Exemple</a>
 </nav></header>
 <div class="hero"><div class="wrap">
 <h1>Apprentissage automatique et grands modèles de langage</h1>
@@ -29,6 +29,16 @@ ol,ul{padding-left:1.35rem}li+li{margin-top:.55rem}.scroll{overflow-x:auto;borde
 <a href="#comparaison">Comparer les deux approches ↓</a>
 </div></div>
 <main class="wrap">
+<section id="machine-learning">
+<h2><span aria-hidden="true">🧠</span> Machine learning (apprentissage automatique)</h2>
+<p>L’apprentissage automatique est une branche de l’intelligence artificielle. Il consiste à entraîner un modèle sur des données pour qu’il y repère des régularités et les utilise ensuite sur de nouvelles données. Par exemple, un modèle peut apprendre à estimer les ventes de la semaine suivante à partir des ventes passées et du calendrier des promotions.</p>
+<h3>Trois grandes approches</h3>
+<ul>
+<li><strong>Apprentissage supervisé.</strong> Le modèle apprend à partir d’exemples dont le résultat est connu, comme des transactions déjà classées comme frauduleuses ou légitimes.</li>
+<li><strong>Apprentissage non supervisé.</strong> Le modèle cherche des structures dans les données, par exemple des groupes de clients aux habitudes d’achat semblables.</li>
+<li><strong>Apprentissage par renforcement.</strong> Un système apprend à choisir ses actions en fonction des récompenses qu’il reçoit, par exemple pour améliorer sa stratégie dans un jeu.</li>
+</ul>
+</section>
 <section id="supervise"><div class="grid"><div>
 <h2><span aria-hidden="true">📈</span> L’apprentissage automatique supervisé</h2>
 <p>Un modèle supervisé apprend à partir d’exemples dont le résultat est connu. On peut l’entraîner avec l’historique des résiliations pour estimer le risque de départ de nouveaux clients.</p>
