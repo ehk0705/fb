@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle 19c — Automatiser les journaux redo</title>
+<style>
+:root { color-scheme: light; --navy:#132d46; --teal:#00766d; --ink:#243f54; --pale:#eef4f8; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); font:1rem/1.6 system-ui,sans-serif; background:#f7fafb; }
+header { color:#fff; background:var(--navy); padding:3rem 1.25rem; }
+.wrap { width:min(100%,64rem); margin:auto; }
+header p { margin:.5rem 0 0; color:#bfece6; }
+h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.13; margin:0; }
+h2 { color:var(--navy); line-height:1.25; margin:0 0 1rem; }
+main { padding:1.5rem 1rem 3rem; }
+nav, .actions { display:flex; flex-wrap:wrap; gap:.75rem 1.2rem; align-items:center; }
+[hidden] { display:none !important; }
+nav { margin-bottom:1.5rem; }
+a { color:var(--teal); }
+section { background:#fff; border:1px solid #dce7ee; border-radius:.85rem; margin-bottom:1rem; padding:clamp(1rem,4vw,2rem); }
+li { margin:.45rem 0; }
+code { font-family:ui-monospace,monospace; overflow-wrap:anywhere; }
+pre { background:var(--pale); border-radius:.55rem; padding:1rem; overflow:auto; font-size:.86rem; line-height:1.55; }
+pre code { overflow-wrap:normal; }
+#script-bloc { max-height:65vh; background:var(--navy); color:#edf9ff; }
+button { font:inherit; background:var(--teal); color:#fff; border:0; border-radius:.4rem; padding:.48rem .8rem; cursor:pointer; }
+:focus-visible { outline:3px solid #2b7e9e; outline-offset:3px; }
+@media print { nav,.actions { display:none; } #script-bloc { max-height:none; background:white; color:black; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Automatiser les journaux redo</h1>
+<p>Oracle Database 19c · Script Unix et planification</p>
+</div></header>
+<main class="wrap">
+<nav aria-label="Sommaire"><a href="#configuration">Configuration</a><a href="#planification">Planification</a><a href="#fonctionnement">Fonctionnement</a><a href="#script">Script intégral</a></nav>
+<section id="configuration">
+<h2>⚙️ Configuration initiale</h2>
+<p>Le script cible une base primaire Oracle 19c à instance unique, en mode <code>ARCHIVELOG</code>. Il requiert deux destinations Oracle Managed Files sur des systèmes de fichiers distincts et au moins trois groupes existants. Réservez les groupes 81 à 83 au script.</p>
+<p>Sous le compte Oracle, définissez <code>ORACLE_HOME</code>, <code>ORACLE_SID</code>, <code>REDO_DBID</code>, <code>REDO_DEST1</code> et <code>REDO_DEST2</code>. Les deux répertoires doivent correspondre à <code>DB_CREATE_ONLINE_LOG_DEST_1</code> et <code>DB_CREATE_ONLINE_LOG_DEST_2</code>.</p>
+</section>
+<section id="planification">
+<h2>📅 Simulation et planification</h2>
+<p>Exécutez d’abord <code>sh oracle_redo_auto.sh</code>. La simulation est active par défaut. Après validation sur une instance de test, planifiez l’exécution sous le compte Oracle avec <code>REDO_APPLY=1</code>.</p>
+<p>Exemple quotidien à 2 h. Adaptez l’horaire à la charge et exportez les variables dans le fichier privé <code>redo.conf</code>.</p>
+<pre tabindex="0"><code>0 2 * * * . /chemin/redo.conf &amp;&amp; REDO_APPLY=1 /bin/sh /chemin/oracle_redo_auto.sh &gt;&gt; /chemin/redo.log 2&gt;&amp;1</code></pre>
+</section>
+<section id="fonctionnement">
+<h2>📊 Déclenchement et suivi</h2>
+<ol>
+<li>Le premier passage mesure les attentes pendant 15 minutes par défaut. Il faut au moins deux basculements et une seconde cumulée d’attente liée aux points de contrôle pour engager le remplacement.</li>
+<li>Le script ajoute les nouveaux groupes au fil des passages. La taille cible par défaut est de 2 048 mébioctets par membre.</li>
+<li>Une fois les trois groupes en rotation, il retire les anciens un à un lorsqu’ils sont inactifs et archivés. Le journal indique les modifications et les erreurs.</li>
+</ol>
+<p>La syntaxe Unix et la remontée des erreurs ont été testées avec un client simulé. Le bloc SQL reste à valider sur Oracle 19c avant la mise en production.</p>
+</section>
+<section id="script">
+<h2>📄 Script Unix intégral</h2>
+<div class="actions" hidden><button type="button" id="copier">Copier le script</button><button type="button" id="telecharger">Télécharger le fichier .sh</button><span id="message" role="status"></span></div>
+<pre id="script-bloc" tabindex="0" aria-label="Script Unix"><code id="source">#!/bin/sh
+# Oracle 19c, instance unique, base primaire ARCHIVELOG.
+# À planifier sous le compte Oracle, hors des autres travaux sur les journaux.
+# Paramètres d&#x27;environnement obligatoires :
+#   ORACLE_HOME, ORACLE_SID, REDO_DBID, REDO_DEST1, REDO_DEST2
+# Destinations : deux répertoires sur deux systèmes de fichiers distincts.
+# Réserver les groupes 81, 82 et 83 à ce script.
+# Configurer trois groupes existants au minimum. Conserver les mêmes
+# paramètres tant qu&#x27;un remplacement est en cours.
+# REDO_APPLY=1 active les modifications. Par défaut, simulation.
+# REDO_SIZE_MIB fixe la taille cible de chaque membre (défaut : 2048).
+# REDO_RESERVE_MIB fixe l&#x27;espace à préserver par destination (défaut : 4096).
+# REDO_SAMPLE_SECONDS fixe la durée du relevé (défaut : 900).
+# REDO_MIN_SWITCHES et REDO_MIN_CKPT_MS sont les seuils (défaut : 2 et 1000).
+# Une fois le remplacement engagé, les passages suivants le poursuivent
+# même si les seuils ne sont plus dépassés. Une seule modification par passage.
+
+set -eu
+umask 077
+LC_ALL=C
+export LC_ALL
+unset TWO_TASK LOCAL SQLPATH ORACLE_PATH
+
+: &quot;${ORACLE_HOME:?ORACLE_HOME requis}&quot; &quot;${ORACLE_SID:?ORACLE_SID requis}&quot;
+: &quot;${REDO_DBID:?REDO_DBID requis}&quot; &quot;${REDO_DEST1:?REDO_DEST1 requis}&quot;
+: &quot;${REDO_DEST2:?REDO_DEST2 requis}&quot;
+
+apply=${REDO_APPLY:-0}
+size=${REDO_SIZE_MIB:-2048}
+reserve=${REDO_RESERVE_MIB:-4096}
+seconds=${REDO_SAMPLE_SECONDS:-900}
+switches=${REDO_MIN_SWITCHES:-2}
+ckpt_ms=${REDO_MIN_CKPT_MS:-1000}
+
+fail() { printf &#x27;%s\n&#x27; &quot;$*&quot; &gt;&amp;2; exit 2; }
+
+for number in &quot;$apply&quot; &quot;$size&quot; &quot;$reserve&quot; &quot;$seconds&quot; &quot;$switches&quot; &quot;$ckpt_ms&quot; &quot;$REDO_DBID&quot;; do
+    case $number in &#x27;&#x27;|*[!0-9]*) fail &#x27;Paramètre numérique invalide.&#x27; ;; esac
+    [ &quot;${#number}&quot; -le 10 ] || fail &#x27;Paramètre numérique trop long.&#x27;
+done
+[ &quot;$apply&quot; -eq 0 ] || [ &quot;$apply&quot; -eq 1 ] || fail &#x27;REDO_APPLY doit valoir 0 ou 1.&#x27;
+[ &quot;$size&quot; -ge 4 ] &amp;&amp; [ &quot;$size&quot; -le 32768 ] || fail &#x27;Taille hors limites (4 à 32768 Mio).&#x27;
+[ &quot;$reserve&quot; -le 1048576 ] || fail &#x27;Réserve hors limites.&#x27;
+[ &quot;$seconds&quot; -ge 60 ] &amp;&amp; [ &quot;$seconds&quot; -le 3600 ] || fail &#x27;Durée hors limites (60 à 3600 secondes).&#x27;
+[ &quot;$switches&quot; -gt 0 ] &amp;&amp; [ &quot;$ckpt_ms&quot; -gt 0 ] || fail &#x27;Les seuils doivent être positifs.&#x27;
+case $ORACLE_SID in *[!a-zA-Z0-9_]*) fail &#x27;Identifiant Oracle invalide.&#x27; ;; esac
+
+for path in &quot;$REDO_DEST1&quot; &quot;$REDO_DEST2&quot;; do
+    case $path in /) fail &#x27;Indiquez un répertoire dédié.&#x27; ;; /*) ;; *) fail &#x27;Chemin absolu requis.&#x27; ;; esac
+    case $path in *[!a-zA-Z0-9_./-]*) fail &#x27;Caractère non pris en charge dans le chemin.&#x27; ;; esac
+    [ -d &quot;$path&quot; ] || fail &quot;Répertoire absent : $path&quot;
+done
+
+# Empêcher les tentatives simultanées de ce script sur la même base.
+# Le verrou Oracle survit aux validations implicites des commandes ALTER.
+# Le contrôle df est effectué au début de chaque passage.
+required_kib=$(awk -v m=&quot;$size&quot; -v r=&quot;$reserve&quot; &#x27;BEGIN {printf &quot;%.0f&quot;, (m+r)*1024}&#x27;)
+check_space() {
+    disk1=$(df -Pk &quot;$REDO_DEST1&quot;) || return 1
+    disk2=$(df -Pk &quot;$REDO_DEST2&quot;) || return 1
+    dev1=$(printf &#x27;%s\n&#x27; &quot;$disk1&quot; | awk &#x27;NR==2 {print $1}&#x27;)
+    dev2=$(printf &#x27;%s\n&#x27; &quot;$disk2&quot; | awk &#x27;NR==2 {print $1}&#x27;)
+    [ -n &quot;$dev1&quot; ] &amp;&amp; [ -n &quot;$dev2&quot; ] &amp;&amp; [ &quot;$dev1&quot; != &quot;$dev2&quot; ] || return 1
+    printf &#x27;%s\n%s\n&#x27; &quot;$disk1&quot; &quot;$disk2&quot; |
+        awk -v need=&quot;$required_kib&quot; &#x27;NR==2 || NR==4 {if ($4 ~ /^[0-9]+$/ &amp;&amp; $4 &gt;= need) ok++} END {exit ok!=2}&#x27;
+}
+space_ok=0
+if check_space; then space_ok=1; fi
+
+printf &#x27;%s Base %s, application=%s\n&#x27; &quot;$(date &#x27;+%Y-%m-%d %H:%M:%S %z&#x27;)&quot; &quot;$ORACLE_SID&quot; &quot;$apply&quot;
+if ! &quot;$ORACLE_HOME/bin/sqlplus&quot; -L -s / as sysdba &lt;&lt;SQL
+WHENEVER OSERROR EXIT FAILURE
+WHENEVER SQLERROR EXIT FAILURE
+SET DEFINE OFF
+SET SERVEROUTPUT ON SIZE UNLIMITED
+DECLARE
+    target_bytes CONSTANT NUMBER := $size * 1048576;
+    mib CONSTANT NUMBER := 1048576;
+    lock_id NUMBER;
+    lock_status PLS_INTEGER;
+    managed_count PLS_INTEGER;
+    healthy_count PLS_INTEGER;
+    old_count PLS_INTEGER;
+    group_count PLS_INTEGER;
+    candidate PLS_INTEGER;
+    bad_count PLS_INTEGER;
+    dest1 VARCHAR2(4000);
+    dest2 VARCHAR2(4000);
+    before_time DATE;
+    target_group_count PLS_INTEGER;
+    ckpt_before NUMBER;
+    ckpt_after NUMBER;
+    sync_before NUMBER;
+    sync_after NUMBER;
+    writes_before NUMBER;
+    writes_after NUMBER;
+    switches_seen NUMBER;
+
+    PROCEDURE require_supported IS
+        n PLS_INTEGER;
+    BEGIN
+        SELECT COUNT(*) INTO n FROM v\$database
+        WHERE dbid = $REDO_DBID AND database_role = &#x27;PRIMARY&#x27;
+          AND open_mode = &#x27;READ WRITE&#x27; AND log_mode = &#x27;ARCHIVELOG&#x27;;
+        IF n &lt;&gt; 1 OR SYS_CONTEXT(&#x27;USERENV&#x27;,&#x27;CON_ID&#x27;) NOT IN (&#x27;0&#x27;,&#x27;1&#x27;) THEN
+            raise_application_error(-20001,&#x27;Base, rôle ou conteneur incompatible.&#x27;);
+        END IF;
+        SELECT COUNT(*) INTO n FROM v\$parameter
+        WHERE (name = &#x27;cluster_database&#x27; AND value = &#x27;TRUE&#x27;)
+           OR (name = &#x27;dg_broker_start&#x27; AND value = &#x27;TRUE&#x27;)
+           OR (name = &#x27;log_archive_config&#x27; AND REGEXP_LIKE(value,&#x27;DG_CONFIG[[:space:]]*=&#x27;, &#x27;i&#x27;));
+        IF n &lt;&gt; 0 THEN
+            raise_application_error(-20002,&#x27;Configuration RAC ou Data Guard détectée.&#x27;);
+        END IF;
+        SELECT COUNT(*) INTO n FROM v\$archive_dest WHERE target = &#x27;STANDBY&#x27;;
+        IF n &lt;&gt; 0 THEN
+            raise_application_error(-20003,&#x27;Destination de secours détectée.&#x27;);
+        END IF;
+        SELECT COUNT(*) INTO n FROM v\$thread WHERE enabled &lt;&gt; &#x27;DISABLED&#x27;;
+        IF n &lt;&gt; 1 THEN
+            raise_application_error(-20004,&#x27;Un seul fil de journalisation actif est requis.&#x27;);
+        END IF;
+    END;
+
+    PROCEDURE get_waits(ckpt OUT NUMBER, sync_us OUT NUMBER, write_us OUT NUMBER) IS
+    BEGIN
+        SELECT NVL(MAX(CASE WHEN event = &#x27;log file switch (checkpoint incomplete)&#x27;
+                            THEN time_waited_micro END),0),
+               NVL(MAX(CASE WHEN event = &#x27;log file sync&#x27;
+                            THEN time_waited_micro END),0),
+               NVL(MAX(CASE WHEN event = &#x27;log file parallel write&#x27;
+                            THEN time_waited_micro END),0)
+        INTO ckpt, sync_us, write_us
+        FROM v\$system_event WHERE con_id = 0;
+    END;
+
+    PROCEDURE read_groups IS
+    BEGIN
+        SELECT COUNT(*),
+               COUNT(CASE WHEN group# BETWEEN 81 AND 83 THEN 1 END),
+               COUNT(CASE WHEN group# NOT BETWEEN 81 AND 83 THEN 1 END),
+               COUNT(CASE WHEN members &lt;&gt; 2 OR bytes &gt; target_bytes
+                           OR (group# BETWEEN 81 AND 83 AND bytes &lt;&gt; target_bytes)
+                          THEN 1 END)
+        INTO group_count, managed_count, old_count, bad_count
+        FROM v\$log;
+
+        IF group_count &lt; 3 OR bad_count &lt;&gt; 0 THEN
+            raise_application_error(-20005,&#x27;Groupes incompatibles avec la taille ou la redondance configurée.&#x27;);
+        END IF;
+        SELECT COUNT(*) INTO bad_count FROM v\$logfile
+        WHERE group# BETWEEN 81 AND 83 AND type &lt;&gt; &#x27;ONLINE&#x27;;
+        IF bad_count &lt;&gt; 0 THEN
+            raise_application_error(-20006,&#x27;Numéro réservé déjà utilisé.&#x27;);
+        END IF;
+    END;
+BEGIN
+    require_supported;
+    lock_id := DBMS_UTILITY.GET_HASH_VALUE(&#x27;ORACLE_REDO_AUTO_&#x27; || $REDO_DBID, 0, 1073741824);
+    lock_status := DBMS_LOCK.REQUEST(lock_id, DBMS_LOCK.X_MODE, 0, FALSE);
+    IF lock_status = 1 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Un passage est déjà en cours.&#x27;);
+        RETURN;
+    ELSIF lock_status &lt;&gt; 0 THEN
+        raise_application_error(-20007,&#x27;Verrou indisponible, code &#x27; || lock_status);
+    END IF;
+
+    SELECT MAX(CASE WHEN name = &#x27;db_create_online_log_dest_1&#x27; THEN RTRIM(value,&#x27;/&#x27;) END),
+           MAX(CASE WHEN name = &#x27;db_create_online_log_dest_2&#x27; THEN RTRIM(value,&#x27;/&#x27;) END),
+           COUNT(CASE WHEN name IN (&#x27;db_create_online_log_dest_3&#x27;,&#x27;db_create_online_log_dest_4&#x27;,
+                                    &#x27;db_create_online_log_dest_5&#x27;) AND value IS NOT NULL THEN 1 END)
+    INTO dest1, dest2, bad_count
+    FROM v\$parameter;
+    IF dest1 IS NULL OR dest2 IS NULL OR dest1 &lt;&gt; RTRIM(&#x27;$REDO_DEST1&#x27;,&#x27;/&#x27;)
+       OR dest2 &lt;&gt; RTRIM(&#x27;$REDO_DEST2&#x27;,&#x27;/&#x27;) OR bad_count &lt;&gt; 0 THEN
+        raise_application_error(-20008,&#x27;Les deux destinations Oracle Managed Files doivent correspondre.&#x27;);
+    END IF;
+
+    read_groups;
+    DBMS_OUTPUT.PUT_LINE(&#x27;Groupes de remplacement présents : &#x27; || managed_count || &#x27;/3.&#x27;);
+    IF managed_count = 3 AND old_count = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Configuration cible atteinte.&#x27;);
+        RETURN;
+    END IF;
+
+    IF managed_count = 0 THEN
+        SELECT COUNT(*) INTO bad_count FROM v\$log WHERE bytes &lt; target_bytes;
+        IF bad_count = 0 THEN
+            DBMS_OUTPUT.PUT_LINE(&#x27;Les groupes sont déjà à la taille cible.&#x27;);
+            RETURN;
+        END IF;
+        before_time := SYSDATE;
+        get_waits(ckpt_before,sync_before,writes_before);
+        DBMS_SESSION.SLEEP($seconds);
+        get_waits(ckpt_after,sync_after,writes_after);
+        SELECT COUNT(*) INTO switches_seen FROM v\$log_history
+        WHERE first_time &gt; before_time
+          AND resetlogs_change# = (SELECT resetlogs_change# FROM v\$database);
+        DBMS_OUTPUT.PUT_LINE(&#x27;Basculements : &#x27; || switches_seen
+            || &#x27; | Attentes cumulées sur le relevé en ms, point de contrôle : &#x27;
+            || ROUND((ckpt_after-ckpt_before)/1000)
+            || &#x27;, validations : &#x27; || ROUND((sync_after-sync_before)/1000)
+            || &#x27;, écritures redo : &#x27; || ROUND((writes_after-writes_before)/1000));
+        IF switches_seen &lt; $switches OR ckpt_after-ckpt_before &lt; $ckpt_ms*1000 THEN
+            DBMS_OUTPUT.PUT_LINE(&#x27;Seuils de redimensionnement non atteints.&#x27;);
+            RETURN;
+        END IF;
+    END IF;
+
+    require_supported;
+    read_groups;
+    SELECT COUNT(*) INTO bad_count FROM v\$archive_dest
+    WHERE status IN (&#x27;ERROR&#x27;,&#x27;FULL&#x27;,&#x27;DISABLED&#x27;,&#x27;BAD PARAM&#x27;);
+    IF bad_count &gt; 0 THEN
+        raise_application_error(-20009,&#x27;Vérifier les destinations d&#x27;&#x27;archivage.&#x27;);
+    END IF;
+
+    IF managed_count &lt; 3 THEN
+        SELECT MIN(id) INTO candidate
+        FROM (SELECT 80 + LEVEL AS id FROM dual CONNECT BY LEVEL &lt;= 3)
+        WHERE id NOT IN (SELECT group# FROM v\$logfile);
+        IF candidate IS NULL THEN
+            raise_application_error(-20010,&#x27;Aucun numéro de groupe disponible.&#x27;);
+        END IF;
+        IF $space_ok = 0 THEN
+            raise_application_error(-20011,&#x27;Vérifier l&#x27;&#x27;espace et la séparation des destinations.&#x27;);
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(&#x27;Ajout prévu du groupe &#x27; || candidate || &#x27; à $size Mio par membre.&#x27;);
+        IF $apply = 1 THEN
+            EXECUTE IMMEDIATE &#x27;ALTER DATABASE ADD LOGFILE GROUP &#x27; || candidate || &#x27; SIZE $size&#x27; || &#x27;M&#x27;;
+            SELECT COUNT(*) INTO target_group_count FROM v\$log
+            WHERE group# = candidate AND bytes = target_bytes AND members = 2;
+            IF target_group_count &lt;&gt; 1 THEN
+                raise_application_error(-20012,&#x27;Ajout effectué, configuration inattendue.&#x27;);
+            END IF;
+            DBMS_OUTPUT.PUT_LINE(&#x27;Ajout vérifié.&#x27;);
+        END IF;
+    ELSE
+        SELECT COUNT(*) INTO healthy_count FROM v\$log l
+        WHERE l.group# BETWEEN 81 AND 83
+          AND l.status IN (&#x27;CURRENT&#x27;,&#x27;ACTIVE&#x27;,&#x27;INACTIVE&#x27;)
+          AND (SELECT COUNT(*) FROM v\$logfile f
+               WHERE f.group# = l.group# AND f.type = &#x27;ONLINE&#x27; AND f.status IS NULL) = 2;
+        IF healthy_count &lt;&gt; 3 THEN
+            DBMS_OUTPUT.PUT_LINE(&#x27;Attente de la mise en rotation des trois nouveaux groupes.&#x27;);
+            RETURN;
+        END IF;
+        SELECT MIN(group#) INTO candidate FROM v\$log
+        WHERE group# NOT BETWEEN 81 AND 83 AND status = &#x27;INACTIVE&#x27; AND archived = &#x27;YES&#x27;;
+        IF candidate IS NULL THEN
+            DBMS_OUTPUT.PUT_LINE(&#x27;Aucun ancien groupe inactif et archivé pour le moment.&#x27;);
+            RETURN;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(&#x27;Retrait prévu du groupe &#x27; || candidate || &#x27;.&#x27;);
+        IF $apply = 1 THEN
+            EXECUTE IMMEDIATE &#x27;ALTER DATABASE DROP LOGFILE GROUP &#x27; || candidate;
+            SELECT COUNT(*) INTO target_group_count FROM v\$log WHERE group# = candidate;
+            IF target_group_count &lt;&gt; 0 THEN
+                raise_application_error(-20013,&#x27;Retrait non confirmé.&#x27;);
+            END IF;
+            DBMS_OUTPUT.PUT_LINE(&#x27;Retrait vérifié.&#x27;);
+        END IF;
+    END IF;
+
+    IF $apply = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(&#x27;Simulation : modification non exécutée.&#x27;);
+    END IF;
+END;
+/
+EXIT SUCCESS
+SQL
+then
+    fail &#x27;Passage interrompu. Consulter la sortie Oracle avant le prochain passage.&#x27;
+fi
+</code></pre>
+</section>
+</main>
+<script>
+const code = document.getElementById('source');
+const message = document.getElementById('message');
+const actions = document.querySelector('.actions');
+actions.hidden = false;
+document.getElementById('copier').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    message.textContent = 'Script copié.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    message.textContent = 'Script sélectionné. Utilisez la commande Copier du navigateur.';
+  }
+});
+document.getElementById('telecharger').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([code.textContent], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'oracle_redo_auto.sh';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+</script>
+</body>
+</html>
