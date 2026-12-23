@@ -31,6 +31,7 @@
     <div><dt>Hippodrome</dt><dd id="infoLocation">—</dd></div>
     <div><dt>Catégorie</dt><dd id="infoCategory">—</dd></div>
     <div><dt>Discipline</dt><dd id="infoDiscipline">—</dd></div>
+    <div><dt>Méthode appliquée</dt><dd id="infoMethod">—</dd></div>
     <div><dt>Date de la course</dt><dd id="infoDate">—</dd></div>
     <div><dt>Nombre de partants</dt><dd id="infoRunners">—</dd><span class="detail" id="infoNonstarter"></span></div>
     <div><dt>Distance · départ</dt><dd id="infoDistance">—</dd></div>
@@ -42,9 +43,9 @@
 <section class="card"><h2>Classement général par points</h2><p class="muted" id="rankDescription">8 points au 1er choix, 7 au 2e… 1 au 8e.</p><div id="ranking"></div><p class="notice">Départage : nombre de citations, premiers choix, puis numéro croissant.</p></section>
 </div>
 <section class="card" id="resultCard" hidden><h2>Résultat de la course</h2><p class="muted" id="resultLabel">Aucune arrivée chargée</p><div class="result" id="result"></div><p id="comparison" class="method"></p></section>
-<section class="card import-card js-only"><h2>Mettre à jour la source</h2><p class="muted">La page tente de lire le site directement. Si le navigateur empêche cet accès, importez le fichier HTML de la source ou collez son texte. Seules les données dont la date correspond à aujourd’hui en France sont acceptées. Pour le plat et Vincennes, les sources de la règle correspondante sont nécessaires.</p><p><a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Ouvrir la revue de presse</a> · <a href="https://www.pronostics-turf.info/courses/archives.php" target="_blank" rel="noopener noreferrer">Ouvrir les archives par date</a></p><details><summary>Importer manuellement la page source</summary><div class="import-row"><input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain"><button class="js-only action secondary" id="importFile">Importer le fichier</button></div><label class="sr-only" for="paste">Texte ou code HTML de la page</label><textarea id="paste" placeholder="Collez le texte complet de la page source, avec la date et les huit journaux."></textarea><button class="js-only action secondary" id="importText">Analyser le texte</button></details></section>
-<section class="card"><h2>Méthode et source</h2><p class="method">Pour les courses à Vincennes, la règle spéciale de l’hippodrome est prioritaire. Pour les autres courses de plat, la synthèse applique vos positions précises dans cinq pronostics. Les répétitions sont éliminées de la liste finale, sans ajout de chevaux. Pour les autres courses, le classement par points des huit journaux reste utilisé. Ce classement décrit leur consensus, pas une probabilité de victoire. Les pronostics ne garantissent aucun résultat.</p><details class="rule-config"><summary>Règles de sélection configurées</summary><h3>Vincennes (11 positions)</h3><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th></tr></thead><tbody><tr><td>AIP</td><td>7, 1, 4</td></tr><tr><td>Assiduité</td><td>1</td></tr><tr><td>Beur FM</td><td>2, 8</td></tr><tr><td>Bilto</td><td>1</td></tr><tr><td>Canal +</td><td>1, 2</td></tr><tr><td>Canal 2</td><td>1, 8</td></tr></tbody></table></div><h3>Plat hors Vincennes (7 positions)</h3><p class="method">AIP : 2, 7, 8 · Assiduité : 2 · Beur FM : 8 · Canal+ : 8 · Canal 2 : 8.</p></details><p class="notice" id="provenance">Source : <a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Pronostics-turf.info</a>.</p><p class="notice">Les données chargées restent dans votre navigateur. La page publique ne contient pas d’archives préchargées ; respectez les conditions de la source pour tout partage.</p></section>
-<section class="card summary" id="synthese"><div class="cardhead"><div><h2 id="summaryTitle">Synthèse : en attente des données</h2><p class="muted" id="summarySubtitle">Actualisez la presse pour appliquer les règles.</p></div><button class="js-only action secondary" id="copy" disabled>Copier les numéros</button></div><div id="flatMethod" hidden><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th><th>Numéros des chevaux</th></tr></thead><tbody id="flatSelections"></tbody></table></div><p class="method" id="rawSelection"></p><p class="notice" id="duplicateNote"></p></div><div class="choices" id="choices"></div><p class="method" id="summaryText">Aucun pronostic chargé.</p></section>
+<section class="card import-card js-only"><h2>Mettre à jour la source</h2><p class="muted">À l’ouverture, la page utilise le cache local du jour s’il existe ; sinon elle tente automatiquement de lire la revue de presse. Elle refuse une course datée d’un autre jour. Si le navigateur empêche cet accès, importez le fichier HTML de la source ou collez son texte. Seules les données dont la date correspond à aujourd’hui en France sont acceptées. Pour le plat et Vincennes, les sources de la règle correspondante sont nécessaires.</p><p><a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Ouvrir la revue de presse</a> · <a href="https://www.pronostics-turf.info/courses/archives.php" target="_blank" rel="noopener noreferrer">Ouvrir les archives par date</a></p><details><summary>Importer manuellement la page source</summary><div class="import-row"><input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain"><button class="js-only action secondary" id="importFile">Importer le fichier</button></div><label class="sr-only" for="paste">Texte ou code HTML de la page</label><textarea id="paste" placeholder="Collez le texte complet de la page source, avec la date et les huit journaux."></textarea><button class="js-only action secondary" id="importText">Analyser le texte</button></details></section>
+<section class="card"><h2>Méthode et source</h2><p class="method">Pour les courses à Vincennes, la règle spéciale de l’hippodrome est prioritaire. Pour les autres courses de plat, la synthèse applique vos positions précises dans cinq pronostics. Les répétitions sont éliminées de la liste finale, sans ajout de chevaux. Pour les autres courses, le classement par points des huit journaux reste utilisé. Ce classement décrit leur consensus, pas une probabilité de victoire. Les pronostics ne garantissent aucun résultat.</p><details class="rule-config"><summary>Règles automatiques selon la course du jour</summary><h3>Vincennes — priorité (11 positions)</h3><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th></tr></thead><tbody><tr><td>AIP</td><td>7, 1, 4</td></tr><tr><td>Assiduité</td><td>1</td></tr><tr><td>Beur FM</td><td>2, 8</td></tr><tr><td>Bilto</td><td>1</td></tr><tr><td>Canal +</td><td>1, 2</td></tr><tr><td>Canal 2</td><td>1, 8</td></tr></tbody></table></div><h3>Plat hors Vincennes (7 positions)</h3><p class="method">AIP : 2, 7, 8 · Assiduité : 2 · Beur FM : 8 · Canal+ : 8 · Canal 2 : 8.</p></details><p class="notice" id="provenance">Source : <a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Pronostics-turf.info</a>.</p><p class="notice">Les données chargées restent dans votre navigateur. La page publique ne contient pas d’archives préchargées ; respectez les conditions de la source pour tout partage.</p></section>
+<section class="card summary" id="synthese"><p class="notice" id="summaryDate">En attente de la course du jour.</p><div class="cardhead"><div><h2 id="summaryTitle">Synthèse : en attente des données</h2><p class="muted" id="summarySubtitle">Actualisez la presse pour appliquer les règles.</p></div><button class="js-only action secondary" id="copy" disabled>Copier les numéros</button></div><div id="flatMethod" hidden><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th><th>Numéros des chevaux</th></tr></thead><tbody id="flatSelections"></tbody></table></div><p class="method" id="rawSelection"></p><p class="notice" id="duplicateNote"></p></div><div class="choices" id="choices"></div><p class="method" id="summaryText">Aucun pronostic chargé.</p></section>
 <div class="footer"><span>Quinté+ · Analyse de la presse</span><button class="js-only action secondary" onclick="window.print()">Imprimer</button></div>
 </main>
 <script>
@@ -57,7 +58,11 @@ const VINCENNES_RULES=[["AIP",[7,1,4]],["Assiduité",[1]],["Beur FM",[2,8]],["Bi
 const PAPERS=["Paris Turf","Le Parisien","Ouest-France","Le Dauphiné Libéré","La Dépêche","La Provence","Le Républicain Lorrain","Courrier de l’Ouest"];
 const $=id=>document.getElementById(id);
 let state=null, topSeven=[];
-function franceToday(){return new Intl.DateTimeFormat("fr-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+function franceToday(){
+  const parts=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const get=t=>parts.find(x=>x.type===t)?.value;
+  return get("year")+"-"+get("month")+"-"+get("day");
+}
 function frenchDate(d){return new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function make(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -82,6 +87,12 @@ function ruleFor(location,discipline){
 function renderFinal(r){
   const rule=ruleFor(state.location,state.discipline);
   const flat=Boolean(rule);
+  const stale=!state||state.date!==franceToday();
+  const count=rule?rule.rules.reduce((sum,[,a])=>sum+a.length,0):0;
+  $("infoMethod").textContent=rule?(rule.name==="de Vincennes"?"Vincennes":"Plat")+" · "+count+" positions":"Classement par points · aucune règle spécifique";
+  $("summaryDate").textContent=(stale?"Archive, pas le pronostic du jour : ":"Course du ")+frenchDate(state.date)+(state.archived?" · Course terminée":"")+".";
+  $("summaryDate").style.color=stale?"#a15a12":"";
+  $("copy").disabled=stale;
   $("flatMethod").hidden=!flat;
   $("choices").className="choices"+(flat?" flat":"");
   if(flat){
@@ -98,10 +109,11 @@ function renderFinal(r){
     $("summarySubtitle").textContent="Classement pondéré de huit journaux.";
   }
   $("choices").replaceChildren(...topSeven.map(a=>{let d=make("div","choice");d.append(make("div","silk",a.n),make("div","points",flat?a.mentions+" sélection(s)":a.points+" pts"));return d}));
-  $("summaryText").textContent="Pronostic final : "+topSeven.map(a=>a.n).join(" – ")+".";
+  $("summaryText").textContent=(stale?"Sélection archivée : ":"Pronostic final : ")+topSeven.map(a=>a.n).join(" – ")+".";
+  if(stale)$("summaryTitle").textContent="Archives — "+$("summaryTitle").textContent;
 }
 function render(){
-  if(!state)return; $("copy").disabled=false;
+  if(!state)return; 
   const current=franceToday();$("today").textContent="Aujourd’hui en France : "+cap(frenchDate(current));$("raceDate").textContent=cap(frenchDate(state.date));$("raceTitle").textContent=state.title;
   $("raceSub").textContent=[state.location,state.discipline].filter(Boolean).join(" · ")||"Course du Quinté+";
   $("infoLocation").textContent=state.location||"Non précisé";
@@ -114,7 +126,7 @@ function render(){
   $("raceInfoSource").hidden=!state.verifiedRaceInfo;
 
   const tags=[state.announced?state.announced+" partants annoncés":null,state.nonstarter?"Non-partant : "+state.nonstarter:null,state.result?"Course terminée":"Pronostics",state.archived?"Archives":null].filter(Boolean);$("raceMeta").replaceChildren(...tags.map(t=>make("span","pill",t)));
-  if(current!==state.date)updateStatus("Données du "+frenchDate(state.date)+" — elles ne correspondent pas à la date du jour. Actualisez ou importez une source du jour.","warn");else if(state.archived)updateStatus("Date vérifiée : le site principal a déjà basculé au lendemain. Ces pronostics proviennent des archives du jour.");else updateStatus("Date vérifiée : données de la course du jour.");
+  if(current!==state.date)updateStatus("Aucun pronostic du jour chargé. Les données ci-dessous sont des archives du "+frenchDate(state.date)+". Actualisez ou importez une source du jour.","warn");else if(state.archived)updateStatus("Date vérifiée : le site principal a déjà basculé au lendemain. Ces pronostics proviennent des archives du jour.");else updateStatus("Date vérifiée : données de la course du jour.");
   let r=summarize(state.rows,state.nonstarter);renderFinal(r);
   $("pressCount").textContent=state.rows.length+" sources · 8 chevaux par source";
   $("press").replaceChildren(...state.rows.map(([nom,nums])=>{let tr=make("tr");tr.append(make("td","",nom));for(let i=0;i<nums.length;i++){let td=make("td"),span=make("span","num "+(i===0?"lead":i===1?"second":""),nums[i]);if(nums[i]===state.nonstarter){span.style.textDecoration="line-through";span.title="Non-partant"}td.append(span);tr.append(td)}return tr}));
@@ -151,7 +163,7 @@ function parseSource(raw){
     const depart=headerInfo.match(/Départ\s*:\s*(\d{1,2})\s*[hH:]\s*(\d{2})/i);
     if(depart)start=depart[1]+" h "+depart[2];
   }
-  if(d!==franceToday())throw new Error("La source indique le "+frenchDate(d)+", et non aujourd’hui en France. Les pronostics affichés sont conservés.");
+  if(d!==franceToday())throw new Error("La source indique le "+frenchDate(d)+", et non aujourd’hui en France. La course n’est pas utilisée.");
   const rowsByName=new Map();
   for(const tr of doc.querySelectorAll("tr")){
     const cells=[...tr.children].filter(c=>/^(TD|TH)$/.test(c.tagName)).map(c=>c.textContent.trim());
@@ -174,17 +186,34 @@ function parseSource(raw){
   return {date:d,title,location,category,discipline,distance,start,verifiedRaceInfo,announced,nonstarter,result,archived,source:archived?ARCHIVE:SOURCE,rows:(PAPERS.every(name=>rowsByName.has(norm(name)))?PAPERS:requiredNames.filter(name=>rowsByName.has(norm(name))).slice(0,8)).map(name=>[name,rowsByName.get(norm(name))]),flatRows:ruleNames.map(name=>[name,rowsByName.get(norm(name))])}
 }
 function validNums(a,n){return a.length===8&&a.every(v=>Number.isInteger(v)&&v>0&&v<=(n||99))&&new Set(a).size===8}
+const CACHE_KEY="quinte-presse-v5";
+function saveToday(data){
+  try{if(data.date===franceToday())localStorage.setItem(CACHE_KEY,JSON.stringify(data));}catch{}
+}
+function readToday(){
+  try{
+    const data=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");
+    if(!data||data.date!==franceToday()||!Array.isArray(data.rows)||!data.rows.length||!data.rows.every(([name,nums])=>typeof name==="string"&&validNums(nums,data.announced)))return null;
+    const rule=ruleFor(data.location,data.discipline);
+    if(rule)choosePositions(data.flatRows,rule.rules,data.nonstarter);
+    return data;
+  }catch{return null}
+}
 async function refresh(){
   $("refresh").disabled=true;updateStatus("Lecture de la revue de presse…");
-  try{const res=await fetch(SOURCE,{cache:"no-store",mode:"cors",signal:AbortSignal.timeout(15000)});if(!res.ok)throw new Error("Réponse HTTP "+res.status+".");const bytes=await res.arrayBuffer();const charset=(res.headers.get("content-type")||"").match(/charset=([^; ]+)/i)?.[1]||"windows-1252";let decoder;try{decoder=new TextDecoder(charset)}catch{decoder=new TextDecoder("utf-8")}state=parseSource(decoder.decode(bytes));render();}
-  catch(e){updateStatus("Actualisation non réussie. "+(e instanceof TypeError?"Le navigateur a peut-être bloqué la lecture directe du site.":e.message)+" Utilisez l’importation manuelle ci-dessous.","warn")}finally{$("refresh").disabled=false}
+  try{const res=await fetch(SOURCE,{cache:"no-store",mode:"cors",signal:AbortSignal.timeout(15000)});if(!res.ok)throw new Error("Réponse HTTP "+res.status+".");const bytes=await res.arrayBuffer();const charset=(res.headers.get("content-type")||"").match(/charset=([^; ]+)/i)?.[1]||"windows-1252";let decoder;try{decoder=new TextDecoder(charset)}catch{decoder=new TextDecoder("utf-8")}state=parseSource(decoder.decode(bytes));saveToday(state);render();}
+  catch(e){const stale=!state||state.date!==franceToday();updateStatus((stale?"Aucun pronostic du jour chargé. ":"Données vérifiées du jour conservées. ")+"Actualisation non réussie. "+(e instanceof TypeError?"Le navigateur a peut-être bloqué la lecture directe du site.":e.message)+" Utilisez l’importation manuelle ci-dessous.","warn")}finally{$("refresh").disabled=false}
 }
-function importRaw(raw){try{state=parseSource(raw);render()}catch(e){updateStatus(e.message,"error")}}
+function importRaw(raw){try{state=parseSource(raw);saveToday(state);render()}catch(e){updateStatus((!state||state.date!==franceToday()?"Aucun pronostic du jour chargé. ":"Données du jour précédentes conservées. ")+e.message,"error")}}
 $("refresh").addEventListener("click",refresh);
 $("importText").addEventListener("click",()=>importRaw($("paste").value));
 $("importFile").addEventListener("click",async()=>{const file=$("file").files[0];if(!file){updateStatus("Sélectionnez d’abord un fichier HTML ou texte.","warn");return}let bytes=await file.arrayBuffer();let utf=new TextDecoder("utf-8").decode(bytes);importRaw(utf.includes("�")?new TextDecoder("windows-1252").decode(bytes):utf)});
-$("copy").addEventListener("click",async()=>{let text=topSeven.map(a=>a.n).join(" – ");try{await navigator.clipboard.writeText(text);$("copy").textContent="Numéros copiés";setTimeout(()=>$("copy").textContent="Copier les numéros",1500)}catch{window.prompt("Copiez ces numéros :",text)}});
+$("copy").addEventListener("click",async()=>{if(!state||state.date!==franceToday()){updateStatus("La sélection affichée est archivée. Chargez d’abord les pronostics du jour.","warn");return}let text=topSeven.map(a=>a.n).join(" – ");try{await navigator.clipboard.writeText(text);$("copy").textContent="Numéros copiés";setTimeout(()=>$("copy").textContent="Copier les numéros",1500)}catch{window.prompt("Copiez ces numéros :",text)}});
 $("today").textContent="Aujourd’hui en France : "+cap(frenchDate(franceToday()));
+const cachedToday=readToday();
+if(cachedToday)state=cachedToday;
+render();
+if(!state||state.date!==franceToday())refresh();
 </script>
 </body>
 </html>
