@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quinté+ — Synthèse de la presse hippique</title>
+<style>
+:root{--ink:#172b2a;--muted:#5a6f6c;--green:#075f48;--dark:#103b33;--lime:#d7e68b;--line:#dce6df;--paper:#f5f7f1;--white:#fff;--orange:#a15a12}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}button,input,textarea,select{font:inherit}a{color:var(--green);text-underline-offset:3px}header{background:var(--dark);color:white;padding:25px 0 34px}.wrap{max-width:1080px;padding:0 24px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:750;letter-spacing:.02em}.brandmark{display:grid;place-items:center;background:var(--lime);color:var(--dark);width:35px;height:35px;border-radius:9px;font-size:21px}.date{font-size:14px;color:#d9e9de}.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-top:29px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--lime)}h1{margin:8px 0 7px;font-size:clamp(31px,5vw,48px);letter-spacing:-.04em;line-height:1.12}h2{font-size:22px;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.race-sub{color:#d9e9de;margin:0}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.pill{font-size:13px;border-radius:99px;background:#ffffff15;border:1px solid #ffffff27;padding:4px 10px;color:#e5f1e8}.action{border-radius:9px;border:1px solid transparent;cursor:pointer;font-weight:700;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}.action.primary{background:var(--lime);color:var(--dark)}.action.secondary{background:#fff;color:var(--green);border-color:var(--line)}.action:disabled{opacity:.55;cursor:wait}.action:hover{filter:brightness(.95)}main{padding:24px 0 48px}.card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:24px;margin-bottom:18px;box-shadow:0 4px 18px #203c2910}.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:14px;margin:0}.status{padding:12px 16px;border-radius:10px;margin:0 0 18px;font-size:14px;background:#e1eee5;color:#164c36}.status.warn{background:#fff1d9;color:#754610}.status.error{background:#fbe7e5;color:#8e2e23}.summary{border-top:4px solid var(--green)}.choices{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin:22px 0 13px}.choice{text-align:center;min-width:0}.silk{display:grid;place-items:center;aspect-ratio:1.08;max-height:75px;border-radius:12px;background:#e6efe6;color:var(--green);font-weight:850;font-size:clamp(23px,4vw,39px);border:1px solid #cbded0}.choice:nth-child(-n+2) .silk{background:var(--green);color:white;border-color:var(--green)}.choice .points{font-size:12px;color:var(--muted);margin-top:5px}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}.grid>.card{margin:0 0 18px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{padding:10px 7px;border-bottom:1px solid var(--line);text-align:center}th{font-size:12px;font-weight:700;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child{font-weight:650;white-space:normal;min-width:120px}tbody tr:last-child td{border-bottom:0}.num{display:inline-flex;justify-content:center;align-items:center;width:25px;height:25px;border-radius:5px;font-weight:750;background:#eef3ed}.num.lead{background:var(--green);color:#fff} .num.second{background:#d7e68b;color:var(--dark)}.rank-row{display:grid;grid-template-columns:30px 32px 1fr 42px;gap:8px;align-items:center;margin:10px 0;font-size:13px}.rank-no{font-weight:800;font-size:17px}.rank-index{color:var(--muted);font-size:12px}.track{height:13px;border-radius:8px;background:#edf1ec;overflow:hidden}.bar{display:block;height:100%;background:#168364;border-radius:8px}.bar.alt{background:#81a899}.rankpoints{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.result{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0 7px}.result .num{background:#e7edeb;color:var(--dark);height:36px;width:36px;font-size:20px}.result .num.hit{background:var(--lime)}.notice{margin-top:11px;font-size:13px;color:var(--muted)}details summary{cursor:pointer;color:var(--green);font-weight:750}textarea{width:100%;border:1px solid var(--line);border-radius:9px;margin:12px 0;padding:10px;background:#fafbf9;resize:vertical;min-height:100px}.import-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.import-row input{max-width:100%}.method{font-size:14px;color:var(--muted);margin:0}.footer{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr;gap:14px}.hero .action{justify-self:start}}@media(max-width:560px){.wrap{padding:0 13px}.card{padding:17px;border-radius:12px}header{padding:18px 0 25px}.choices{gap:5px}.silk{border-radius:8px;aspect-ratio:.88}.choice .points{font-size:10px}.hero{margin-top:19px}th,td{padding:9px 5px}.rank-row{grid-template-columns:24px 28px 1fr 33px}.topline{gap:7px}.date{font-size:12px}}@media print{header{background:white;color:black}.eyebrow,.race-sub,.date,.pill{color:#222}.action,.import-card,.status{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}.grid{display:block}.silk,.num,.bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.race-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0 0}.race-facts>div{border:1px solid var(--line);border-radius:11px;background:#f7faf6;padding:14px}.race-facts dt{font-size:12px;color:var(--muted);font-weight:750;letter-spacing:.02em;margin-bottom:5px}.race-facts dd{font-weight:750;font-size:16px;margin:0;overflow-wrap:anywhere}.race-facts .detail{font-size:12px;color:var(--muted);display:block;margin-top:3px}.summary{margin-top:22px;margin-bottom:17px}.summary .choices{margin-bottom:18px}.summary #summaryText{font-size:16px;color:var(--green);font-weight:750}.summary h2{font-size:25px}
+@media(max-width:650px){.race-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.race-facts>div{padding:10px}.race-facts dd{font-size:14px}}
+
+.no-js .js-only{display:none!important}.hero-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}@media(max-width:850px){.hero-actions{justify-content:flex-start}}
+
+#flatMethod{margin-top:15px}#flatMethod .method{margin-top:14px}#flatMethod td:last-child{font-weight:750;color:var(--green)}.choices.flat{grid-template-columns:repeat(auto-fit,minmax(43px,1fr))}
+
+.rule-config{margin:14px 0}.rule-config h3{margin:14px 0 6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="topline"><div class="brand"><span class="brandmark" aria-hidden="true">♞</span> QUINTÉ+ · PRESSE HIPPIQUE</div><div class="date" id="today">Quinté+ du jour</div></div>
+  <div class="hero"><div><div class="eyebrow" id="raceDate">À actualiser</div><h1 id="raceTitle">Course du jour</h1><p class="race-sub" id="raceSub">Importez les pronostics pour commencer.</p><div class="meta" id="raceMeta"><span class="pill">Aucune donnée préchargée</span></div></div><div class="hero-actions"><a class="action secondary" href="#synthese">Voir le pronostic final</a><button class="js-only action primary" id="refresh">↻ Actualiser les pronostics</button></div></div>
+</div></header>
+<main class="wrap">
+<div id="status" role="status" aria-live="polite" class="status">Aucune donnée archivée n’est incluse dans cette version. Actualisez ou importez la source du jour.</div>
+<section class="card race-info" aria-labelledby="raceInfoTitle">
+  <h2 id="raceInfoTitle">Informations sur la course</h2>
+  <dl class="race-facts">
+    <div><dt>Hippodrome</dt><dd id="infoLocation">—</dd></div>
+    <div><dt>Catégorie</dt><dd id="infoCategory">—</dd></div>
+    <div><dt>Discipline</dt><dd id="infoDiscipline">—</dd></div>
+    <div><dt>Méthode appliquée</dt><dd id="infoMethod">—</dd></div>
+    <div><dt>Date de la course</dt><dd id="infoDate">—</dd></div>
+    <div><dt>Nombre de partants</dt><dd id="infoRunners">—</dd><span class="detail" id="infoNonstarter"></span></div>
+    <div><dt>Distance · départ</dt><dd id="infoDistance">—</dd></div>
+  </dl>
+  <p class="notice" id="raceInfoSource"></p>
+</section>
+<div class="grid">
+<section class="card"><div class="cardhead"><div><h2>Pronostics de la presse</h2><p class="muted" id="pressCount">Aucune donnée chargée</p></div></div><div class="table-scroll"><table><thead><tr><th>Journal</th><th>1er</th><th>2e</th><th>3e</th><th>4e</th><th>5e</th><th>6e</th><th>7e</th><th>8e</th></tr></thead><tbody id="press"></tbody></table></div></section>
+<section class="card"><h2>Classement général par points</h2><p class="muted" id="rankDescription">8 points au 1er choix, 7 au 2e… 1 au 8e.</p><div id="ranking"></div><p class="notice">Départage : nombre de citations, premiers choix, puis numéro croissant.</p></section>
+</div>
+<section class="card" id="resultCard" hidden><h2>Résultat de la course</h2><p class="muted" id="resultLabel">Aucune arrivée chargée</p><div class="result" id="result"></div><p id="comparison" class="method"></p></section>
+<section class="card import-card js-only"><h2>Mettre à jour la source</h2><p class="muted">À l’ouverture, la page utilise le cache local du jour s’il existe ; sinon elle tente automatiquement de lire la revue de presse. Elle refuse une course datée d’un autre jour. Si le navigateur empêche cet accès, importez le fichier HTML de la source ou collez son texte. Seules les données dont la date correspond à aujourd’hui en France sont acceptées. Pour le plat et Vincennes, les sources de la règle correspondante sont nécessaires.</p><p><a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Ouvrir la revue de presse</a> · <a href="https://www.pronostics-turf.info/courses/archives.php" target="_blank" rel="noopener noreferrer">Ouvrir les archives par date</a></p><details><summary>Importer manuellement la page source</summary><div class="import-row"><input type="file" id="file" accept=".html,.htm,.txt,text/html,text/plain"><button class="js-only action secondary" id="importFile">Importer le fichier</button></div><label class="sr-only" for="paste">Texte ou code HTML de la page</label><textarea id="paste" placeholder="Collez le texte complet de la page source, avec la date et les huit journaux."></textarea><button class="js-only action secondary" id="importText">Analyser le texte</button></details></section>
+<section class="card"><h2>Méthode et source</h2><p class="method">Pour les courses à Vincennes, la règle spéciale de l’hippodrome est prioritaire. Pour les autres courses de plat, la synthèse applique vos positions précises dans cinq pronostics. Les répétitions sont éliminées de la liste finale, sans ajout de chevaux. Pour les autres courses, le classement par points des huit journaux reste utilisé. Ce classement décrit leur consensus, pas une probabilité de victoire. Les pronostics ne garantissent aucun résultat.</p><details class="rule-config"><summary>Règles automatiques selon la course du jour</summary><h3>Vincennes — priorité (11 positions)</h3><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th></tr></thead><tbody><tr><td>AIP</td><td>7, 1, 4</td></tr><tr><td>Assiduité</td><td>1</td></tr><tr><td>Beur FM</td><td>2, 8</td></tr><tr><td>Bilto</td><td>1</td></tr><tr><td>Canal +</td><td>1, 2</td></tr><tr><td>Canal 2</td><td>1, 8</td></tr></tbody></table></div><h3>Plat hors Vincennes (7 positions)</h3><p class="method">AIP : 2, 7, 8 · Assiduité : 2 · Beur FM : 8 · Canal+ : 8 · Canal 2 : 8.</p></details><p class="notice" id="provenance">Source : <a href="https://www.pronostics-turf.info/fg-pronostics-presse.php" target="_blank" rel="noopener noreferrer">Pronostics-turf.info</a>.</p><p class="notice">Les données chargées restent dans votre navigateur. La page publique ne contient pas d’archives préchargées ; respectez les conditions de la source pour tout partage.</p></section>
+<section class="card summary" id="synthese"><p class="notice" id="summaryDate">En attente de la course du jour.</p><div class="cardhead"><div><h2 id="summaryTitle">Synthèse : en attente des données</h2><p class="muted" id="summarySubtitle">Actualisez la presse pour appliquer les règles.</p></div><button class="js-only action secondary" id="copy" disabled>Copier les numéros</button></div><div id="flatMethod" hidden><div class="table-scroll"><table><thead><tr><th>Source</th><th>Positions retenues</th><th>Numéros des chevaux</th></tr></thead><tbody id="flatSelections"></tbody></table></div><p class="method" id="rawSelection"></p><p class="notice" id="duplicateNote"></p></div><div class="choices" id="choices"></div><p class="method" id="summaryText">Aucun pronostic chargé.</p></section>
+<div class="footer"><span>Quinté+ · Analyse de la presse</span><button class="js-only action secondary" onclick="window.print()">Imprimer</button></div>
+</main>
+<script>
+"use strict";
+document.documentElement.classList.remove("no-js");
+const SOURCE="https://www.pronostics-turf.info/fg-pronostics-presse.php";
+const ARCHIVE="https://www.pronostics-turf.info/courses/archives.php";
+const FLAT_RULES=[["AIP",[2,7,8]],["Assiduité",[2]],["Beur FM",[8]],["Canal +",[8]],["Canal 2",[8]]];
+const VINCENNES_RULES=[["AIP",[7,1,4]],["Assiduité",[1]],["Beur FM",[2,8]],["Bilto",[1]],["Canal +",[1,2]],["Canal 2",[1,8]]];
+const PAPERS=["Paris Turf","Le Parisien","Ouest-France","Le Dauphiné Libéré","La Dépêche","La Provence","Le Républicain Lorrain","Courrier de l’Ouest"];
+const $=id=>document.getElementById(id);
+let state=null, topSeven=[];
+function franceToday(){
+  const parts=new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const get=t=>parts.find(x=>x.type===t)?.value;
+  return get("year")+"-"+get("month")+"-"+get("day");
+}
+function frenchDate(d){return new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T12:00:00Z"));}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function make(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function updateStatus(msg,cls=""){let e=$("status");e.textContent=msg;e.className="status "+cls;}
+function summarize(rows,nonstarter){const m=new Map();for(const [,nums] of rows)nums.forEach((n,i)=>{if(n===nonstarter)return;let a=m.get(n)||{n,points:0,citations:0,first:0};a.points+=8-i;a.citations++;if(i===0)a.first++;m.set(n,a)});return [...m.values()].sort((a,b)=>b.points-a.points||b.citations-a.citations||b.first-a.first||a.n-b.n)}
+function choosePositions(rows,rules,nonstarter){
+  const byName=new Map(rows.map(([name,nums])=>[norm(name),nums]));
+  const selections=rules.map(([name,positions])=>{
+    const nums=byName.get(norm(name));if(!nums||!validNums(nums))throw new Error("Pronostic manquant : "+name);
+    return {name,positions,nums:positions.map(i=>nums[i-1])};
+  });
+  const raw=selections.flatMap(x=>x.nums);
+  const distinct=[...new Set(raw)].filter(n=>n!==nonstarter);
+  return {selections,raw,distinct:distinct.map(n=>({n,mentions:raw.filter(x=>x===n).length}))};
+}
+function isFlat(d){return /\bplat\b/i.test(d||"")}
+function ruleFor(location,discipline){
+  if(/\bvincennes\b/i.test(location||""))return {name:"de Vincennes",rules:VINCENNES_RULES};
+  if(isFlat(discipline))return {name:"du plat",rules:FLAT_RULES};
+  return null;
+}
+function renderFinal(r){
+  const rule=ruleFor(state.location,state.discipline);
+  const flat=Boolean(rule);
+  const stale=!state||state.date!==franceToday();
+  const count=rule?rule.rules.reduce((sum,[,a])=>sum+a.length,0):0;
+  $("infoMethod").textContent=rule?(rule.name==="de Vincennes"?"Vincennes":"Plat")+" · "+count+" positions":"Classement par points · aucune règle spécifique";
+  $("summaryDate").textContent=(stale?"Archive, pas le pronostic du jour : ":"Course du ")+frenchDate(state.date)+(state.archived?" · Course terminée":"")+".";
+  $("summaryDate").style.color=stale?"#a15a12":"";
+  $("copy").disabled=stale;
+  $("flatMethod").hidden=!flat;
+  $("choices").className="choices"+(flat?" flat":"");
+  if(flat){
+    const f=choosePositions(state.flatRows,rule.rules,state.nonstarter);topSeven=f.distinct;
+    $("summaryTitle").textContent="Synthèse "+rule.name+" : "+topSeven.length+" "+(topSeven.length===1?"cheval distinct":"chevaux distincts");
+    $("summarySubtitle").textContent="Sélection selon les "+f.raw.length+" positions indiquées dans "+rule.rules.length+" pronostics.";
+    $("flatSelections").replaceChildren(...f.selections.map(e=>{let tr=make("tr");tr.append(make("td","",e.name),make("td","",e.positions.join(" – ")),make("td","",e.nums.join(" – ")));return tr}));
+    $("rawSelection").textContent=f.raw.length+" positions : "+f.raw.join(" – ")+".";
+    const repeated=[...new Set(f.raw)].filter(n=>f.raw.filter(x=>x===n).length>1);
+    $("duplicateNote").textContent=(repeated.length?"Répétitions : "+repeated.map(n=>n+" ("+f.raw.filter(x=>x===n).length+" fois)").join(", ")+". ":"")+(state.nonstarter&&f.raw.includes(state.nonstarter)?"Le non-partant "+state.nonstarter+" est exclu. ":"")+"Seuls les "+topSeven.length+" chevaux distincts sont conservés, sans ajout de chevaux.";
+  }else{
+    topSeven=r.slice(0,7);
+    $("summaryTitle").textContent="Synthèse en 7 chevaux";
+    $("summarySubtitle").textContent="Classement pondéré de huit journaux.";
+  }
+  $("choices").replaceChildren(...topSeven.map(a=>{let d=make("div","choice");d.append(make("div","silk",a.n),make("div","points",flat?a.mentions+" sélection(s)":a.points+" pts"));return d}));
+  $("summaryText").textContent=(stale?"Sélection archivée : ":"Pronostic final : ")+topSeven.map(a=>a.n).join(" – ")+".";
+  if(stale)$("summaryTitle").textContent="Archives — "+$("summaryTitle").textContent;
+}
+function render(){
+  if(!state)return; 
+  const current=franceToday();$("today").textContent="Aujourd’hui en France : "+cap(frenchDate(current));$("raceDate").textContent=cap(frenchDate(state.date));$("raceTitle").textContent=state.title;
+  $("raceSub").textContent=[state.location,state.discipline].filter(Boolean).join(" · ")||"Course du Quinté+";
+  $("infoLocation").textContent=state.location||"Non précisé";
+  $("infoCategory").textContent=state.category||"Non précisée dans la source";
+  $("infoDiscipline").textContent=state.discipline||"Non précisée";
+  $("infoDate").textContent=cap(frenchDate(state.date));
+  $("infoRunners").textContent=state.announced?(state.nonstarter?(state.announced-1)+" au départ":state.announced+" annoncés"):"Non précisé";
+  $("infoNonstarter").textContent=state.nonstarter?(state.announced?state.announced+" déclarés · ":"")+"N° "+state.nonstarter+" non-partant":"";
+  $("infoDistance").textContent=[state.distance,state.start].filter(Boolean).join(" · ")||"Non précisés";
+  $("raceInfoSource").hidden=!state.verifiedRaceInfo;
+
+  const tags=[state.announced?state.announced+" partants annoncés":null,state.nonstarter?"Non-partant : "+state.nonstarter:null,state.result?"Course terminée":"Pronostics",state.archived?"Archives":null].filter(Boolean);$("raceMeta").replaceChildren(...tags.map(t=>make("span","pill",t)));
+  if(current!==state.date)updateStatus("Aucun pronostic du jour chargé. Les données ci-dessous sont des archives du "+frenchDate(state.date)+". Actualisez ou importez une source du jour.","warn");else if(state.archived)updateStatus("Date vérifiée : le site principal a déjà basculé au lendemain. Ces pronostics proviennent des archives du jour.");else updateStatus("Date vérifiée : données de la course du jour.");
+  let r=summarize(state.rows,state.nonstarter);renderFinal(r);
+  $("pressCount").textContent=state.rows.length+" sources · 8 chevaux par source";
+  $("press").replaceChildren(...state.rows.map(([nom,nums])=>{let tr=make("tr");tr.append(make("td","",nom));for(let i=0;i<nums.length;i++){let td=make("td"),span=make("span","num "+(i===0?"lead":i===1?"second":""),nums[i]);if(nums[i]===state.nonstarter){span.style.textDecoration="line-through";span.title="Non-partant"}td.append(span);tr.append(td)}return tr}));
+  $("rankDescription").textContent=state.rows.length+" sources dans ce classement général. 8 points au 1er choix, 7 au 2e… 1 au 8e.";
+  const max=r[0]?.points||1;$("ranking").replaceChildren(...r.map((a,i)=>{let d=make("div","rank-row");let track=make("div","track");let bar=make("span","bar "+(i>=7?"alt":""));bar.style.width=(a.points/max*100)+"%";track.append(bar);track.title=a.citations+" citation(s), "+a.first+" premier(s) choix";d.append(make("span","rank-index",i+1),make("span","rank-no",a.n),track,make("span","rankpoints",a.points));d.title=a.citations+" citation(s), "+a.first+" premier(s) choix";return d}));
+  $("resultCard").hidden=!state.result;if(state.result){$("resultLabel").textContent="Arrivée publiée dans les archives du site";$("result").replaceChildren(...state.result.map(n=>make("span","num "+(topSeven.some(a=>a.n===n)?"hit":""),n)));let hits=state.result.filter(n=>topSeven.some(a=>a.n===n));$("comparison").textContent=hits.length+" cheval(aux) de l’arrivée figurent dans notre synthèse : "+(hits.join(" – ")||"aucun")+". Règle appliquée après la course.";}
+  $("provenance").replaceChildren(document.createTextNode("Source consultée pour le "+frenchDate(state.date)+" : "),Object.assign(make("a","","Pronostics-turf.info"),{href:state.source,target:"_blank",rel:"noopener noreferrer"}),document.createTextNode("."));
+}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/\s+/g," ").trim().toLowerCase()}
+function safeDate(yy,mm,dd){const out=yy+"-"+String(mm).padStart(2,"0")+"-"+String(dd).padStart(2,"0");let t=new Date(out+"T12:00:00Z");return !isNaN(+t)&&t.toISOString().slice(0,10)===out?out:null}
+function parseSource(raw){
+  const doc=new DOMParser().parseFromString(raw,"text/html");
+  for(const el of doc.querySelectorAll("script,style,noscript"))el.remove();
+  const plain=doc.body.textContent.replace(/\u00a0/g," ");
+  const text=plain.replace(/\s+/g," ").trim();
+  const archiveHeader=text.match(/RÉSULTATS\s+DU\s+(PRIX[\s\S]{1,160}?)\s+-\s+([^\d-]+?)\s+-\s+le\s+(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d{4})/i);
+  const liveHeader=text.match(/(Prix\s+[^\d]{1,120}?)\s*-\s*(\d+)\s+partants?(?:\s+prévus)?\s+à\s+(.{1,70}?)\s+(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+le\s+(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d{4})/i);
+  let d,title,location="",discipline="",announced=null,nonstarter=null,result=null,archived=false;
+  let category="",distance="",start="",verifiedRaceInfo=false;
+  if(archiveHeader){
+    archived=true;d=safeDate(archiveHeader[5],archiveHeader[4],archiveHeader[3]);let bits=archiveHeader[1].split(/\s+A\s+/i);title=bits[0];location=bits.slice(1).join(" A ");discipline=archiveHeader[2].trim();let p=text.match(/Archive:\s*\d+\.tur\s+\w+\s*-\s*(\d+)\s+partants/i);announced=p?+p[1]:null;let np=text.match(/Non\s+partant\s*:?\s*(\d+)/i);nonstarter=np?+np[1]:null;let a=text.match(/ARRIVÉE\s*:\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)/i);result=a?a.slice(1).map(Number):null;
+  }else if(liveHeader){
+    title=liveHeader[1];announced=+liveHeader[2];location=liveHeader[3];d=safeDate(liveHeader[6],liveHeader[5],liveHeader[4]);let disciplineMatch=text.match(/\b(Trot Attelé|Trot Monté|Plat|Haies|Steeple-Chase|Cross-Country)\b/i);discipline=disciplineMatch?disciplineMatch[1]:"";
+  }else throw new Error("Date et intitulé de la course introuvables dans la source.");
+  if(!d)throw new Error("Date de course invalide.");
+  {
+    const headerMatch=archiveHeader||liveHeader;
+    const headerAt=headerMatch?text.indexOf(headerMatch[0]):-1;
+    const headerInfo=headerAt>=0?text.slice(headerAt,headerAt+240):"";
+    const cat=headerInfo.match(/\b(Classe\s+\d+|Groupe\s+(?:III|II|I|[123])|Listed|Handicap divisé|Course\s+[A-G])\b/gi);
+    if(cat)category=[...new Set(cat)].join(" · ");
+    const dist=headerInfo.match(/\b(\d[\d .\u202f]{2,5})\s*(?:mètres|m)\b/i);
+    if(dist)distance=dist[1].trim()+" m";
+    const depart=headerInfo.match(/Départ\s*:\s*(\d{1,2})\s*[hH:]\s*(\d{2})/i);
+    if(depart)start=depart[1]+" h "+depart[2];
+  }
+  if(d!==franceToday())throw new Error("La source indique le "+frenchDate(d)+", et non aujourd’hui en France. La course n’est pas utilisée.");
+  const rowsByName=new Map();
+  for(const tr of doc.querySelectorAll("tr")){
+    const cells=[...tr.children].filter(c=>/^(TD|TH)$/.test(c.tagName)).map(c=>c.textContent.trim());
+    if(cells.length!==9)continue;
+    const nums=cells.slice(1).map(v=>/^\d+$/.test(v)?Number(v):NaN);if(validNums(nums,announced))rowsByName.set(norm(cells[0]).replace(/^canal\+$/, "canal +"),nums);
+  }
+  const rule=ruleFor(location,discipline);
+  const ruleNames=rule?rule.rules.map(x=>x[0]):[];
+  const requiredNames=[...new Set([...PAPERS,...ruleNames])];
+  for(const name of requiredNames){
+    if(rowsByName.has(norm(name)))continue;
+    const escaped=norm(name).replace(/[.*+?^$${}()|[\]\\]/g,"\\$&");
+    // L'archive emploie des lignes de forme « Journal : 1 - 2 - … ».
+    const matcher=new RegExp("(?:^|[^a-z])"+(name==="Canal +"?"canal\\s*\\+":escaped)+"\\s*:\\s*(\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2}){7})(?!\\s*[-–—]\\s*\\d)","i");
+    const hit=norm(text).match(matcher);
+    if(hit){let nums=hit[1].match(/\d+/g).map(Number);if(validNums(nums,announced))rowsByName.set(norm(name),nums)}
+  }
+  const missing=(rule?ruleNames:PAPERS).filter(name=>!rowsByName.has(norm(name)));
+  if(missing.length)throw new Error("Source incomplète : "+missing.join(", ")+". Importez la page d’archives complète ou la revue de presse avec les titres requis.");
+  return {date:d,title,location,category,discipline,distance,start,verifiedRaceInfo,announced,nonstarter,result,archived,source:archived?ARCHIVE:SOURCE,rows:(PAPERS.every(name=>rowsByName.has(norm(name)))?PAPERS:requiredNames.filter(name=>rowsByName.has(norm(name))).slice(0,8)).map(name=>[name,rowsByName.get(norm(name))]),flatRows:ruleNames.map(name=>[name,rowsByName.get(norm(name))])}
+}
+function validNums(a,n){return a.length===8&&a.every(v=>Number.isInteger(v)&&v>0&&v<=(n||99))&&new Set(a).size===8}
+const CACHE_KEY="quinte-presse-v5";
+function saveToday(data){
+  try{if(data.date===franceToday())localStorage.setItem(CACHE_KEY,JSON.stringify(data));}catch{}
+}
+function readToday(){
+  try{
+    const data=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");
+    if(!data||data.date!==franceToday()||!Array.isArray(data.rows)||!data.rows.length||!data.rows.every(([name,nums])=>typeof name==="string"&&validNums(nums,data.announced)))return null;
+    const rule=ruleFor(data.location,data.discipline);
+    if(rule)choosePositions(data.flatRows,rule.rules,data.nonstarter);
+    return data;
+  }catch{return null}
+}
+async function refresh(){
+  $("refresh").disabled=true;updateStatus("Lecture de la revue de presse…");
+  try{const res=await fetch(SOURCE,{cache:"no-store",mode:"cors",signal:AbortSignal.timeout(15000)});if(!res.ok)throw new Error("Réponse HTTP "+res.status+".");const bytes=await res.arrayBuffer();const charset=(res.headers.get("content-type")||"").match(/charset=([^; ]+)/i)?.[1]||"windows-1252";let decoder;try{decoder=new TextDecoder(charset)}catch{decoder=new TextDecoder("utf-8")}state=parseSource(decoder.decode(bytes));saveToday(state);render();}
+  catch(e){const stale=!state||state.date!==franceToday();updateStatus((stale?"Aucun pronostic du jour chargé. ":"Données vérifiées du jour conservées. ")+"Actualisation non réussie. "+(e instanceof TypeError?"Le navigateur a peut-être bloqué la lecture directe du site.":e.message)+" Utilisez l’importation manuelle ci-dessous.","warn")}finally{$("refresh").disabled=false}
+}
+function importRaw(raw){try{state=parseSource(raw);saveToday(state);render()}catch(e){updateStatus((!state||state.date!==franceToday()?"Aucun pronostic du jour chargé. ":"Données du jour précédentes conservées. ")+e.message,"error")}}
+$("refresh").addEventListener("click",refresh);
+$("importText").addEventListener("click",()=>importRaw($("paste").value));
+$("importFile").addEventListener("click",async()=>{const file=$("file").files[0];if(!file){updateStatus("Sélectionnez d’abord un fichier HTML ou texte.","warn");return}let bytes=await file.arrayBuffer();let utf=new TextDecoder("utf-8").decode(bytes);importRaw(utf.includes("�")?new TextDecoder("windows-1252").decode(bytes):utf)});
+$("copy").addEventListener("click",async()=>{if(!state||state.date!==franceToday()){updateStatus("La sélection affichée est archivée. Chargez d’abord les pronostics du jour.","warn");return}let text=topSeven.map(a=>a.n).join(" – ");try{await navigator.clipboard.writeText(text);$("copy").textContent="Numéros copiés";setTimeout(()=>$("copy").textContent="Copier les numéros",1500)}catch{window.prompt("Copiez ces numéros :",text)}});
+$("today").textContent="Aujourd’hui en France : "+cap(frenchDate(franceToday()));
+const cachedToday=readToday();
+if(cachedToday)state=cachedToday;
+render();
+if(!state||state.date!==franceToday())refresh();
+</script>
+</body>
+</html>
